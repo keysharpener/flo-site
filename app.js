@@ -16,6 +16,46 @@ function sortWorks(list) {
   }).map(o => o.x);
 }
 
+// Fullscreen lightbox with previous/next (galleries and work photos)
+const lb = { list: [], i: 0, alt: '' };
+function lbShow(i) {
+  lb.i = (i + lb.list.length) % lb.list.length;
+  $('#lb-img').src = lb.list[lb.i];
+  $('#lb-img').alt = lb.alt;
+  $('#lb-count').textContent = lb.list.length > 1 ? `${lb.i + 1} / ${lb.list.length}` : '';
+}
+function openLightbox(list, i, alt) {
+  lb.list = list; lb.alt = alt || '';
+  $('#lb-prev').hidden = $('#lb-next').hidden = list.length < 2;
+  lbShow(i);
+  $('#lb').showModal();
+}
+$('#lb-prev').onclick = () => lbShow(lb.i - 1);
+$('#lb-next').onclick = () => lbShow(lb.i + 1);
+$('#lb-close').onclick = () => $('#lb').close();
+$('#lb').addEventListener('click', e => { if (e.target === $('#lb')) $('#lb').close(); });
+document.addEventListener('keydown', e => {
+  if ($('#lb').open && lb.list.length > 1) {
+    if (e.key === 'ArrowLeft') lbShow(lb.i - 1);
+    if (e.key === 'ArrowRight') lbShow(lb.i + 1);
+  }
+  const g = e.target.closest && e.target.closest('.sculpt-grid img');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.click(); }
+});
+let touchX = null;
+$('#lb').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+$('#lb').addEventListener('touchend', e => {
+  if (touchX === null || lb.list.length < 2) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 50) lbShow(lb.i + (dx < 0 ? 1 : -1));
+}, { passive: true });
+// Click on any gallery image (sculptures, free sections) opens it with its gallery siblings
+document.addEventListener('click', e => {
+  const img = e.target.closest('.sculpt-grid img'); if (!img) return;
+  const imgs = [...img.parentElement.querySelectorAll('img')];
+  openLightbox(imgs.map(x => x.getAttribute('src')), imgs.indexOf(img), img.alt);
+});
+
 async function load() {
   const [w, bio, sc, ex, se] = await Promise.all([
     strict('data/works.json'), optional('data/bio.json', {}), optional('data/sculptures.json', {}),
@@ -41,7 +81,7 @@ async function load() {
   if (sc.text || scImgs.length) {
     $('#sculptures').hidden = false;
     $('#sculpt-text').innerHTML = paras(sc.text);
-    $('#sculpt-grid').innerHTML = scImgs.map(u => `<img loading="lazy" src="${esc(u)}" alt="Sculpture en terre cuite">`).join('');
+    $('#sculpt-grid').innerHTML = scImgs.map(u => `<img loading="lazy" tabindex="0" role="button" src="${esc(u)}" alt="Sculpture en terre cuite">`).join('');
   }
 
   // Free sections
@@ -53,7 +93,7 @@ async function load() {
     const link = safeLink(s.link);
     return { id, title: s.title, html: `<section id="${id}"><h2>${esc(s.title)}</h2>
       ${s.text ? `<div class="sculpt-text">${paras(s.text)}</div>` : ''}
-      ${(s.images || []).length ? `<div class="sculpt-grid">${s.images.map(u => `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title)}">`).join('')}</div>` : ''}
+      ${(s.images || []).length ? `<div class="sculpt-grid">${s.images.map(u => `<img loading="lazy" tabindex="0" role="button" src="${esc(u)}" alt="${esc(s.title)}">`).join('')}</div>` : ''}
       ${link ? `<p><a class="more" href="${esc(link)}" target="_blank" rel="noopener">${esc(s.link_label || link)}</a></p>` : ''}</section>` };
   });
   $('#extra').innerHTML = extra.map(e => e.html).join('');
@@ -79,7 +119,9 @@ async function load() {
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('.work'); if (!b) return;
     const x = works[b.dataset.i], imgs = x.images || [];
+    let cur = 0;
     const show = n => {
+      cur = n;
       $('#dlg-main').hidden = !imgs.length;
       if (imgs.length) { $('#dlg-main').src = imgs[n]; $('#dlg-main').alt = x.title; }
       [...$('#dlg-thumbs').children].forEach((t, j) => j === n ? t.setAttribute('aria-current', '') : t.removeAttribute('aria-current'));
@@ -88,6 +130,7 @@ async function load() {
     $('#dlg-thumbs').onclick = ev => ev.target.dataset.n && show(+ev.target.dataset.n);
     const lines = [x.medium, [x.dimensions, x.frame && 'encadrement ' + x.frame].filter(Boolean).join(', ')].filter(Boolean).map(esc).join('<br>');
     $('#dlg-info').innerHTML = `<h3>${esc(x.title)}</h3>${lines ? `<p>${lines}</p>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}${x.price ? `<p class="price">Prix : ${esc(x.price)}</p>` : ''}${x.poem ? `<p class="poem">${esc(x.poem)}</p>` : ''}`;
+    $('#dlg-main').onclick = () => imgs.length && openLightbox(imgs, cur, x.title);
     show(0); dlg.showModal();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
