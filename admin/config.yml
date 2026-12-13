@@ -1,7 +1,7 @@
 # Remplacer OWNER/REPO par le dépôt GitHub du site.
 backend:
   name: github
-  repo: OWNER/REPO
+  repo: keysharpener/flo-site
   branch: main
 locale: fr
 media_folder: images/uploads
