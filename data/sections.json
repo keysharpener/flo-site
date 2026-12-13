@@ -1,3 +1,12 @@
 {
-  "sections": []
+  "sections": [
+    {
+      "title": "Ma nouvelle carte magic",
+      "text": "J'ai trouvé ça dans un booster, vraiment génial",
+      "images": [
+        "/images/uploads/academy-manufactor-1jm3yqib4vgriowk3baboxeukxaqtlekv-.jpg"
+      ],
+      "link_label": "https://scryfall.com/card/otc/251/academy-manufactor"
+    }
+  ]
 }
