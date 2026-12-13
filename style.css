@@ -64,3 +64,5 @@ dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;colo
 dialog .price{color:var(--gold);font-weight:600;margin-top:8px}
 dialog .poem{white-space:pre-line;font:italic 1.05rem/1.6 var(--serif);margin-top:20px;max-width:46ch}
 dialog{max-height:94vh;overflow:auto}
+[hidden]{display:none!important}
+.more{color:var(--gold)}

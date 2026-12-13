@@ -1,36 +1,93 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const paras = t => String(t ?? '').split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join('');
+const slug = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+const strict = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const optional = (u, fb) => fetch(u).then(r => r.ok ? r.json() : fb).catch(() => fb);
+const safeLink = u => /^(https?:|mailto:)/i.test(u || '') ? u : '';
+
+// Œuvres classées par année décroissante ; sans année : à la fin, dans l'ordre de saisie.
+function sortWorks(list) {
+  const yr = x => parseInt(x.year, 10);
+  return list.map((x, i) => ({ x, i })).sort((a, b) => {
+    const ya = yr(a.x), yb = yr(b.x), na = isNaN(ya), nb = isNaN(yb);
+    if (na || nb) return (na - nb) || (a.i - b.i);
+    return (yb - ya) || (a.i - b.i);
+  }).map(o => o.x);
+}
 
 async function load() {
-  const [w, s] = await Promise.all([fetch('data/works.json'), fetch('data/site.json')].map(p => p.then(r => r.json())));
-  const works = w.works || [];
+  const [w, bio, sc, ex, se] = await Promise.all([
+    strict('data/works.json'), optional('data/bio.json', {}), optional('data/sculptures.json', {}),
+    optional('data/expositions.json', {}), optional('data/sections.json', {})
+  ]);
+  const works = sortWorks((w.works || []).filter(x => x && x.title));
 
-  $('#grid').innerHTML = works.map((x, i) => `
-    <button class="work" data-i="${i}" aria-label="Voir ${esc(x.title)}">
-      <div class="ph"><img loading="lazy" src="${esc(x.images[0])}" alt="${esc(x.title)}"></div>
-      <h3>${esc(x.title)}</h3><small>${esc(x.dimensions)}${x.price ? ' · ' + esc(x.price) : ''}</small>
-    </button>`).join('');
+  // Biographie
+  if (bio.portrait) $('#portrait').src = bio.portrait; else $('#portrait').hidden = true;
+  $('#bio').innerHTML = paras(bio.bio);
 
-  $('#portrait').src = s.portrait;
-  $('#bio').innerHTML = s.bio.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
-  $('#expos').innerHTML = (s.expositions || []).map(e =>
-    `<li><span class="d">${esc(e.date)}</span><span>${esc(e.title)}<span class="p">${esc(e.place)}</span></span></li>`).join('');
+  // Œuvres
+  $('#grid').innerHTML = works.map((x, i) => {
+    const img = (x.images || [])[0];
+    const meta = [x.dimensions, x.price].filter(Boolean).map(esc).join(' · ');
+    return `<button class="work" data-i="${i}" aria-label="Voir ${esc(x.title)}">
+      <div class="ph">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(x.title)}">` : ''}</div>
+      <h3>${esc(x.title)}</h3>${meta ? `<small>${meta}</small>` : ''}</button>`;
+  }).join('');
 
-  $('#sculpt-text').innerHTML = (s.sculptures_text || '').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
-  $('#sculpt-grid').innerHTML = (s.sculptures_images || []).map(u => `<img loading="lazy" src="${esc(u)}" alt="Sculpture en terre cuite">`).join('');
+  // Sculptures
+  const scImgs = sc.images || [];
+  if (sc.text || scImgs.length) {
+    $('#sculptures').hidden = false;
+    $('#sculpt-text').innerHTML = paras(sc.text);
+    $('#sculpt-grid').innerHTML = scImgs.map(u => `<img loading="lazy" src="${esc(u)}" alt="Sculpture en terre cuite">`).join('');
+  }
 
+  // Sections libres
+  const used = new Set(['biographie', 'oeuvres', 'sculptures', 'expositions', 'contact', 'extra']);
+  const extra = (se.sections || []).filter(s => s && s.title).map(s => {
+    let id = slug(s.title), n = 2; const base = id;
+    while (used.has(id)) id = `${base}-${n++}`;
+    used.add(id);
+    const link = safeLink(s.link);
+    return { id, title: s.title, html: `<section id="${id}"><h2>${esc(s.title)}</h2>
+      ${s.text ? `<div class="sculpt-text">${paras(s.text)}</div>` : ''}
+      ${(s.images || []).length ? `<div class="sculpt-grid">${s.images.map(u => `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title)}">`).join('')}</div>` : ''}
+      ${link ? `<p><a class="more" href="${esc(link)}" target="_blank" rel="noopener">${esc(s.link_label || link)}</a></p>` : ''}</section>` };
+  });
+  $('#extra').innerHTML = extra.map(e => e.html).join('');
+
+  // Expositions
+  const expos = (ex.expositions || []).filter(e => e && e.title);
+  if (expos.length) {
+    $('#expositions').hidden = false;
+    $('#expos').innerHTML = expos.map(e =>
+      `<li><span class="d">${esc(e.date)}</span><span>${esc(e.title)}${e.place ? `<span class="p">${esc(e.place)}</span>` : ''}</span></li>`).join('');
+  }
+
+  // Menu
+  const nav = [['biographie', 'Biographie'], ['oeuvres', 'Œuvres']];
+  if (!$('#sculptures').hidden) nav.push(['sculptures', 'Sculptures']);
+  extra.forEach(e => nav.push([e.id, e.title]));
+  if (expos.length) nav.push(['expositions', 'Expositions']);
+  nav.push(['contact', 'Contact']);
+  $('#nav').innerHTML = nav.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('');
+
+  // Fenêtre détail d'une œuvre
   const dlg = $('#dlg');
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('.work'); if (!b) return;
-    const x = works[b.dataset.i];
+    const x = works[b.dataset.i], imgs = x.images || [];
     const show = n => {
-      $('#dlg-main').src = x.images[n]; $('#dlg-main').alt = x.title;
+      $('#dlg-main').hidden = !imgs.length;
+      if (imgs.length) { $('#dlg-main').src = imgs[n]; $('#dlg-main').alt = x.title; }
       [...$('#dlg-thumbs').children].forEach((t, j) => j === n ? t.setAttribute('aria-current', '') : t.removeAttribute('aria-current'));
     };
-    $('#dlg-thumbs').innerHTML = x.images.length > 1 ? x.images.map((u, j) => `<img src="${esc(u)}" alt="Vue ${j + 1}" data-n="${j}">`).join('') : '';
+    $('#dlg-thumbs').innerHTML = imgs.length > 1 ? imgs.map((u, j) => `<img src="${esc(u)}" alt="Vue ${j + 1}" data-n="${j}">`).join('') : '';
     $('#dlg-thumbs').onclick = ev => ev.target.dataset.n && show(+ev.target.dataset.n);
     const lines = [x.medium, [x.dimensions, x.frame && 'encadrement ' + x.frame].filter(Boolean).join(', ')].filter(Boolean).map(esc).join('<br>');
-    $('#dlg-info').innerHTML = `<h3>${esc(x.title)}</h3><p>${lines}</p><p>${esc(x.description)}</p>${x.price ? `<p class="price">Prix : ${esc(x.price)}</p>` : ''}${x.poem ? `<p class="poem">${esc(x.poem)}</p>` : ''}`;
+    $('#dlg-info').innerHTML = `<h3>${esc(x.title)}</h3>${lines ? `<p>${lines}</p>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}${x.price ? `<p class="price">Prix : ${esc(x.price)}</p>` : ''}${x.poem ? `<p class="poem">${esc(x.poem)}</p>` : ''}`;
     show(0); dlg.showModal();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });

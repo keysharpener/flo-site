@@ -1,4 +1,3 @@
-# Remplacer OWNER/REPO par le dépôt GitHub du site.
 backend:
   name: github
   repo: keysharpener/flo-site
@@ -10,6 +9,12 @@ collections:
   - name: contenu
     label: Contenu du site
     files:
+      - name: bio
+        label: Biographie
+        file: data/bio.json
+        fields:
+          - { label: Portrait, name: portrait, widget: image, required: false }
+          - { label: Biographie (une ligne vide entre les paragraphes), name: bio, widget: text, required: false }
       - name: works
         label: Œuvres
         file: data/works.json
@@ -19,28 +24,46 @@ collections:
             widget: list
             summary: "{{fields.title}} ({{fields.year}})"
             fields:
-              - { label: Titre, name: title, widget: string }
-              - { label: Année, name: year, widget: string }
-              - { label: Matériaux et technique, name: medium, widget: string }
-              - { label: Dimensions, name: dimensions, widget: string }
+              - { label: Nom, name: title, widget: string, required: true }
+              - { label: Année (sert à classer les œuvres : les plus récentes en premier), name: year, widget: string, required: false }
+              - { label: Matériaux et technique, name: medium, widget: string, required: false }
+              - { label: Dimensions, name: dimensions, widget: string, required: false }
               - { label: Dimensions avec encadrement, name: frame, widget: string, required: false }
               - { label: Prix, name: price, widget: string, required: false }
               - { label: Description, name: description, widget: text, required: false }
               - { label: Poème, name: poem, widget: text, required: false }
-              - { label: Photos (la première sert de vignette), name: images, widget: list, field: { label: Photo, name: image, widget: image } }
-      - name: site
-        label: Biographie et expositions
-        file: data/site.json
+              - { label: Photos (la première sert de vignette), name: images, widget: list, min: 1, required: true, field: { label: Photo, name: image, widget: image } }
+      - name: sculptures
+        label: Sculptures
+        file: data/sculptures.json
         fields:
-          - { label: Portrait, name: portrait, widget: image }
-          - { label: Biographie (une ligne vide entre les paragraphes), name: bio, widget: text }
-          - { label: Texte des sculptures, name: sculptures_text, widget: text }
-          - { label: Photos des sculptures, name: sculptures_images, widget: list, field: { label: Photo, name: image, widget: image } }
+          - { label: Texte, name: text, widget: text, required: false }
+          - { label: Photos, name: images, widget: list, required: false, field: { label: Photo, name: image, widget: image } }
+      - name: sections
+        label: Sections libres (nouvelles rubriques)
+        file: data/sections.json
+        fields:
+          - label: Sections (affichées entre les Sculptures et les Expositions, dans cet ordre)
+            name: sections
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Nom de la section, name: title, widget: string, required: true }
+              - { label: Texte (une ligne vide entre les paragraphes), name: text, widget: text, required: false }
+              - { label: Photos, name: images, widget: list, required: false, field: { label: Photo, name: image, widget: image } }
+              - { label: Lien (adresse complète, par ex. https://...), name: link, widget: string, required: false }
+              - { label: Texte du lien, name: link_label, widget: string, required: false }
+      - name: expositions
+        label: Expositions
+        file: data/expositions.json
+        fields:
           - label: Expositions
             name: expositions
             widget: list
+            required: false
             summary: "{{fields.date}} : {{fields.title}}"
             fields:
-              - { label: Date, name: date, widget: string }
-              - { label: Titre, name: title, widget: string }
-              - { label: Lieu, name: place, widget: string }
+              - { label: Titre, name: title, widget: string, required: true }
+              - { label: Date, name: date, widget: string, required: false }
+              - { label: Lieu, name: place, widget: string, required: false }

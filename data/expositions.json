@@ -1,0 +1,44 @@
+{
+  "expositions": [
+    {
+      "date": "Permanent",
+      "title": "L'atelier Matignon : peintures et sculptures",
+      "place": "4 rue du Général de Gaulle, 22550 Matignon"
+    },
+    {
+      "date": "14 décembre 2014",
+      "title": "Salon de Noël",
+      "place": "Saint-Cast-le-Guildo"
+    },
+    {
+      "date": "Septembre 2014",
+      "title": "Salon 2014",
+      "place": "Église Saint-Sulpice, Seraincourt"
+    },
+    {
+      "date": "9–10 août 2014",
+      "title": "Foire aux peintres",
+      "place": "Square Pellion, Saint-Cast-le-Guildo"
+    },
+    {
+      "date": "12–13 juillet 2014",
+      "title": "Foire aux peintres",
+      "place": "Square Pellion, Saint-Cast-le-Guildo"
+    },
+    {
+      "date": "21 juin 2014",
+      "title": "Les Z'Arts'Acof (exposition privée)",
+      "place": "Versailles"
+    },
+    {
+      "date": "21–22 septembre 2013",
+      "title": "Salon 2013",
+      "place": "Église Saint-Sulpice, Seraincourt"
+    },
+    {
+      "date": "16 juin – 13 juillet 2012",
+      "title": "Matière et maïeutique",
+      "place": "Galerie Anamnesia, Versailles"
+    }
+  ]
+}
