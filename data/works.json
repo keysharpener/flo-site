@@ -230,18 +230,6 @@
       ],
       "description": "Œuvre originale.",
       "year": ""
-    },
-    {
-      "title": "Carte Magic",
-      "year": "2026",
-      "medium": "Carton et peinture ",
-      "dimensions": "Petit",
-      "price": "2€",
-      "description": "Une superbe carte magic",
-      "images": [
-        "/images/uploads/abandoned-air-temple-1ujsgn1no8tgpi-7vjcldaayqgdevzgqo-.png",
-        "/images/uploads/aerial-extortionist-1u7n5miywcd_oravf7awnjy4kjrguc4ea-.jpg"
-      ]
     }
   ]
 }
