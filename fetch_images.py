@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Télécharge les images de l'ancien site vers images/uploads/ et met à jour tous les data/*.json.
-Usage : python3 fetch_images.py   (relançable)   |   --dry pour simuler"""
+"""Download the images from the old site into images/uploads/ and update every data/*.json.
+Usage: python3 fetch_images.py   (safe to rerun)   |   --dry to simulate"""
 import json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).parent

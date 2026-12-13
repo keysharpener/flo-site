@@ -1,4 +1,4 @@
-# Anciennes adresses -> nouvelle page (301 = permanent, conserve le référencement Google)
+# Old URLs -> new page (301 = permanent, keeps Google rankings)
 /index.html                              /                   301
 /spirale-cosmique.html                   /#oeuvres           301
 /horizon-interieur.html                  /#oeuvres           301

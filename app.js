@@ -6,7 +6,7 @@ const strict = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r
 const optional = (u, fb) => fetch(u).then(r => r.ok ? r.json() : fb).catch(() => fb);
 const safeLink = u => /^(https?:|mailto:)/i.test(u || '') ? u : '';
 
-// Œuvres classées par année décroissante ; sans année : à la fin, dans l'ordre de saisie.
+// Works sorted by year, newest first; works without a year go last, in their original order.
 function sortWorks(list) {
   const yr = x => parseInt(x.year, 10);
   return list.map((x, i) => ({ x, i })).sort((a, b) => {
@@ -23,11 +23,11 @@ async function load() {
   ]);
   const works = sortWorks((w.works || []).filter(x => x && x.title));
 
-  // Biographie
+  // Biography
   if (bio.portrait) $('#portrait').src = bio.portrait; else $('#portrait').hidden = true;
   $('#bio').innerHTML = paras(bio.bio);
 
-  // Œuvres
+  // Works
   $('#grid').innerHTML = works.map((x, i) => {
     const img = (x.images || [])[0];
     const meta = [x.dimensions, x.price].filter(Boolean).map(esc).join(' · ');
@@ -44,7 +44,7 @@ async function load() {
     $('#sculpt-grid').innerHTML = scImgs.map(u => `<img loading="lazy" src="${esc(u)}" alt="Sculpture en terre cuite">`).join('');
   }
 
-  // Sections libres
+  // Free sections
   const used = new Set(['biographie', 'oeuvres', 'sculptures', 'expositions', 'contact', 'extra']);
   const extra = (se.sections || []).filter(s => s && s.title).map(s => {
     let id = slug(s.title), n = 2; const base = id;
@@ -58,7 +58,7 @@ async function load() {
   });
   $('#extra').innerHTML = extra.map(e => e.html).join('');
 
-  // Expositions
+  // Exhibitions
   const expos = (ex.expositions || []).filter(e => e && e.title);
   if (expos.length) {
     $('#expositions').hidden = false;
@@ -66,7 +66,7 @@ async function load() {
       `<li><span class="d">${esc(e.date)}</span><span>${esc(e.title)}${e.place ? `<span class="p">${esc(e.place)}</span>` : ''}</span></li>`).join('');
   }
 
-  // Menu
+  // Navigation menu
   const nav = [['biographie', 'Biographie'], ['oeuvres', 'Œuvres']];
   if (!$('#sculptures').hidden) nav.push(['sculptures', 'Sculptures']);
   extra.forEach(e => nav.push([e.id, e.title]));
@@ -74,7 +74,7 @@ async function load() {
   nav.push(['contact', 'Contact']);
   $('#nav').innerHTML = nav.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('');
 
-  // Fenêtre détail d'une œuvre
+  // Work detail dialog
   const dlg = $('#dlg');
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('.work'); if (!b) return;

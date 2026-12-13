@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Sépare data/site.json en bio.json, sculptures.json, expositions.json
-et crée sections.json. À lancer une seule fois (sans danger si relancé)."""
+"""Split data/site.json into bio.json, sculptures.json and expositions.json,
+and create sections.json. Run once (safe to rerun)."""
 import json
 from pathlib import Path
 D = Path(__file__).parent / "data"

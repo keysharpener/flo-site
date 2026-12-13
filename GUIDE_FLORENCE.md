@@ -32,6 +32,6 @@ Ouvrir l'œuvre et cliquer sur la corbeille à droite du titre. Si besoin, Robin
 Chacune a sa propre entrée dans **Contenu du site**. Laisser **une ligne vide** entre deux paragraphes. Une rubrique vide n'apparaît pas sur le site.
 
 ## Bon à savoir
-- Des photos de bonne qualité suffisent, le site les réduit.
+- Des photos de bonne qualité suffisent : le site les réduit automatiquement quelques minutes après la publication. Les nouvelles photos peuvent donc mettre 2 à 3 minutes à apparaître.
 - En cas d'erreur, rien n'est perdu : toutes les versions sont conservées. Demander à Robin.
 - Les messages du formulaire de contact arrivent dans Netlify (Robin configure l'envoi par e-mail).
