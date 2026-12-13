@@ -1,0 +1,66 @@
+:root{
+  --umber:#1d1612; --clay:#2e221b; --bone:#efe6d6; --muted:#b3a58f; --gold:#cfa646; --oxide:#8a5a3c;
+  --serif:'Fraunces',Georgia,serif; --sans:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--umber);color:var(--bone);font:18px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1120px;margin:0 auto}
+header.top a.brand{font:italic 600 1.15rem var(--serif);text-decoration:none}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:56px 0 96px}
+.hero h1{font:italic 600 clamp(2.8rem,7vw,5.6rem)/.98 var(--serif);color:var(--gold);letter-spacing:-.02em}
+.hero p{margin-top:24px;max-width:34ch;color:var(--muted)}
+.hero figure{background:var(--clay);aspect-ratio:1;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+h2{font:italic 600 2.2rem var(--serif);margin-bottom:32px}
+section{padding:72px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 28px}
+.work{background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit;padding:0}
+.work .ph{aspect-ratio:1;background:var(--clay);overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.work:hover img{transform:scale(1.04)}
+.work h3{font:italic 600 1.25rem var(--serif);margin-top:12px}
+.work small{color:var(--muted)}
+.bio{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+.bio img{width:100%;display:block}
+.bio p{margin-bottom:1.1em;max-width:62ch}
+.expo{list-style:none;padding:0;max-width:760px}
+.expo li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-top:1px solid #4a3a2f}
+.expo .d{color:var(--gold)}
+.expo .p{display:block;color:var(--muted);font-size:.9em}
+form{display:grid;gap:16px;max-width:560px}
+label{display:grid;gap:6px;color:var(--muted)}
+input,textarea{font:inherit;background:var(--clay);color:var(--bone);border:1px solid #4a3a2f;padding:12px}
+textarea{min-height:140px}
+button.send{justify-self:start;background:var(--gold);color:var(--umber);border:0;padding:12px 28px;font:600 1rem var(--sans);cursor:pointer}
+footer{border-top:1px solid #4a3a2f;padding:40px 0 56px;color:var(--muted);font-size:.85rem}
+dialog{background:var(--umber);color:var(--bone);border:1px solid var(--oxide);max-width:min(880px,94vw);width:100%;padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog .main{width:100%;max-height:68vh;object-fit:contain;background:var(--clay)}
+dialog .thumbs{display:flex;gap:8px;margin:10px 0}
+dialog .thumbs img{width:64px;height:64px;object-fit:cover;cursor:pointer;opacity:.6}
+dialog .thumbs img[aria-current]{opacity:1;outline:2px solid var(--gold)}
+dialog h3{font:italic 600 1.6rem var(--serif)}
+dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--bone);font-size:1.8rem;cursor:pointer}
+@media(max-width:760px){.hero,.bio{grid-template-columns:1fr}.expo li{grid-template-columns:1fr;gap:2px}nav a{margin-left:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+.intro{padding-top:40px}
+.intro h1{font:italic 600 clamp(2.6rem,6vw,4.8rem)/1 var(--serif);color:var(--gold);letter-spacing:-.02em}
+.intro .role{color:var(--muted);margin:14px 0 32px}
+.intro .bio{grid-template-columns:minmax(260px,1fr) 1.8fr}
+.intro .bio img{position:sticky;top:24px}
+@media(max-width:760px){.intro .bio{grid-template-columns:1fr}.intro .bio img{position:static;max-width:360px}}
+
+.note{color:var(--muted);margin:-16px 0 32px}.note a{color:var(--gold)}
+.sculpt-text{max-width:62ch;margin-bottom:32px}.sculpt-text p{margin-bottom:1em}
+.sculpt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.sculpt-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--clay)}
+dialog .price{color:var(--gold);font-weight:600;margin-top:8px}
+dialog .poem{white-space:pre-line;font:italic 1.05rem/1.6 var(--serif);margin-top:20px;max-width:46ch}
+dialog{max-height:94vh;overflow:auto}

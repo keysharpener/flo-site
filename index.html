@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Florence Francillon, artiste plasticienne</title>
+<meta name="description" content="Florence Francillon, artiste plasticienne, peintre et sculptrice : reliefs en technique mixte, terre cuite, feuille d'or.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Florence Francillon</a>
+  <nav><a href="#biographie">Biographie</a><a href="#oeuvres">Œuvres</a><a href="#sculptures">Sculptures</a><a href="#expositions">Expositions</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+  <section id="biographie" class="intro"><div class="bio"><img id="portrait" alt="Portrait de Florence Francillon"><div><h1>Florence Francillon</h1><p class="role">Artiste plasticienne, peintre et sculptrice</p><div id="bio"></div></div></div></section>
+  <section id="oeuvres"><h2>Œuvres</h2><p class="note">Pour toute commande, écrivez à <a href="mailto:flofrancillon@hotmail.com">flofrancillon@hotmail.com</a>.</p><div class="grid" id="grid"></div></section>
+  <section id="sculptures"><h2>Sculptures</h2><div id="sculpt-text" class="sculpt-text"></div><div class="sculpt-grid" id="sculpt-grid"></div></section>
+  <section id="expositions"><h2>Expositions</h2><ul class="expo" id="expos"></ul></section>
+  <section id="contact"><h2>Contact</h2>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+      <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label>Nom<input name="nom" required></label>
+      <label>Adresse e-mail<input type="email" name="email" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="send" type="submit">Envoyer le message</button>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>Florence Francillon, artiste plasticienne, inscrite à la Maison des Artistes sous le numéro CA 54506. Les œuvres sont vendues avec un certificat d'authenticité signé, exonérées de TVA (TVA non réclamée, art. 293 B du CGI).</p>
+  <p>Code APE 90.03 A (création artistique) · SIRET 349 627 539 00027</p>
+  <p>© Florence Francillon. Tous droits réservés.</p>
+</div></footer>
+<dialog id="dlg"><button class="close" id="dlg-close" aria-label="Fermer">×</button>
+  <img class="main" id="dlg-main" alt=""><div class="thumbs" id="dlg-thumbs"></div><div id="dlg-info"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
