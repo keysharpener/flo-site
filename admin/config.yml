@@ -25,7 +25,7 @@ collections:
             summary: "{{fields.title}} ({{fields.year}})"
             fields:
               - { label: Nom, name: title, widget: string, required: true }
-              - { label: Année (sert à classer les œuvres : les plus récentes en premier), name: year, widget: string, required: false }
+              - { label: "Année (sert à classer les œuvres, les plus récentes en premier)", name: year, widget: string, required: false }
               - { label: Matériaux et technique, name: medium, widget: string, required: false }
               - { label: Dimensions, name: dimensions, widget: string, required: false }
               - { label: Dimensions avec encadrement, name: frame, widget: string, required: false }
@@ -52,7 +52,7 @@ collections:
               - { label: Nom de la section, name: title, widget: string, required: true }
               - { label: Texte (une ligne vide entre les paragraphes), name: text, widget: text, required: false }
               - { label: Photos, name: images, widget: list, required: false, field: { label: Photo, name: image, widget: image } }
-              - { label: Lien (adresse complète, par ex. https://...), name: link, widget: string, required: false }
+              - { label: "Lien (adresse complète, par exemple https://exemple.fr)", name: link, widget: string, required: false }
               - { label: Texte du lien, name: link_label, widget: string, required: false }
       - name: expositions
         label: Expositions
