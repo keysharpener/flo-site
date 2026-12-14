@@ -1,0 +1,124 @@
+media:
+  input: images/uploads
+  output: /images/uploads
+
+content:
+  - name: bio
+    label: Biographie
+    type: file
+    path: data/bio.json
+    fields:
+      - name: portrait
+        label: Portrait
+        type: image
+      - name: bio
+        label: Biographie (une ligne vide entre les paragraphes)
+        type: text
+
+  - name: works
+    label: Œuvres
+    type: file
+    path: data/works.json
+    fields:
+      - name: works
+        label: Œuvres
+        type: list
+        fields:
+          - name: title
+            label: Nom
+            type: string
+            required: true
+          - name: year
+            label: Année (sert à classer les œuvres, les plus récentes en premier)
+            type: string
+          - name: medium
+            label: Matériaux et technique
+            type: string
+          - name: dimensions
+            label: Dimensions
+            type: string
+          - name: frame
+            label: Dimensions avec encadrement
+            type: string
+          - name: price
+            label: Prix
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: poem
+            label: Poème
+            type: text
+          - name: images
+            label: Photos (la première sert de vignette)
+            type: list
+            field:
+              name: image
+              label: Photo
+              type: image
+
+  - name: sculptures
+    label: Sculptures
+    type: file
+    path: data/sculptures.json
+    fields:
+      - name: text
+        label: Texte
+        type: text
+      - name: images
+        label: Photos
+        type: list
+        field:
+          name: image
+          label: Photo
+          type: image
+
+  - name: sections
+    label: Sections libres (nouvelles rubriques)
+    type: file
+    path: data/sections.json
+    fields:
+      - name: sections
+        label: Sections (affichées entre les Sculptures et les Expositions, dans cet ordre)
+        type: list
+        fields:
+          - name: title
+            label: Nom de la section
+            type: string
+            required: true
+          - name: text
+            label: Texte (une ligne vide entre les paragraphes)
+            type: text
+          - name: images
+            label: Photos
+            type: list
+            field:
+              name: image
+              label: Photo
+              type: image
+          - name: link
+            label: Lien (adresse complète, par exemple https://exemple.fr)
+            type: string
+          - name: link_label
+            label: Texte du lien
+            type: string
+
+  - name: expositions
+    label: Expositions
+    type: file
+    path: data/expositions.json
+    fields:
+      - name: expositions
+        label: Expositions
+        type: list
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: string
+          - name: place
+            label: Lieu
+            type: string
