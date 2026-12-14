@@ -21,13 +21,16 @@
   <div id="extra"></div>
   <section id="expositions" hidden><h2>Expositions</h2><ul class="expo" id="expos"></ul></section>
   <section id="contact"><h2>Contact</h2>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
-      <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
-      <label>Nom<input name="nom" required></label>
-      <label>Adresse e-mail<input type="email" name="email" required></label>
-      <label>Message<textarea name="message" required></textarea></label>
-      <button class="send" type="submit">Envoyer le message</button>
-    </form>
+<form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="e66c1ebc-aa96-4ccf-9063-9301b82fabf9">
+  <input type="hidden" name="subject" value="Nouveau message depuis le site">
+  <input type="hidden" name="redirect" value="https://keysharpener.github.io/flo-site/merci.html">
+  <input type="checkbox" name="botcheck" style="display: none;">
+  <label>Nom<input type="text" name="name" required></label>
+  <label>Adresse e-mail<input type="email" name="email" required></label>
+  <label>Message<textarea name="message" required></textarea></label>
+  <button class="send" type="submit">Envoyer le message</button>
+</form>
   </section>
 </main>
 <footer><div class="wrap">
