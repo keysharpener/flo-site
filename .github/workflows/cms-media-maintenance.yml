@@ -7,6 +7,11 @@ on:
     paths:
       - 'data/**'
       - 'images/uploads/**'
+  workflow_dispatch:
+
+concurrency:
+  group: cms-media-maintenance
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -20,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install WebP tools
         run: sudo apt-get update && sudo apt-get install -y webp
@@ -27,7 +34,7 @@ jobs:
       - name: Prune unreferenced uploads & convert new images to WebP
         run: |
           python3 - << 'EOF'
-          import glob, json, os, subprocess
+          import glob, os, subprocess
 
           UPLOAD_DIR = "images/uploads"
           JSON_FILES = sorted(glob.glob("data/*.json"))
@@ -48,7 +55,6 @@ jobs:
               rel_path = f"{UPLOAD_DIR}/{entry}"
               if not os.path.isfile(rel_path):
                   continue
-              # Match either "images/uploads/file.ext" or just the filename
               if rel_path not in all_text and entry not in all_text:
                   print(f"Removing unreferenced file: {rel_path}")
                   os.remove(rel_path)
@@ -89,9 +95,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/ images/uploads/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(media): prune unused uploads and optimize to WebP"
-            git push
-          else
+          if git diff --cached --quiet; then
             echo "No media changes to commit."
+            exit 0
           fi
+          git commit -m "chore(media): prune unused uploads and optimize to WebP"
+          git pull --rebase
+          git push
