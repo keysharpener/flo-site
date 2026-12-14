@@ -2,8 +2,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const paras = t => String(t ?? '').split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join('');
 const slug = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
-const strict = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const optional = (u, fb) => fetch(u).then(r => r.ok ? r.json() : fb).catch(() => fb);
+const strict = u => fetch(u, { cache: 'no-cache' } ).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const optional = (u, fb) => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : fb).catch(() => fb);
 const safeLink = u => /^(https?:|mailto:)/i.test(u || '') ? u : '';
 
 // Works sorted by year, newest first; works without a year go last, in their original order.
