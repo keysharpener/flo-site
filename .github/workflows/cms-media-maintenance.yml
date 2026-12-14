@@ -1,0 +1,97 @@
+name: CMS Media Cleanup & WebP Optimization
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/**'
+      - 'images/uploads/**'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup-and-optimize:
+    # Prevent infinite loop when the workflow pushes its own commit
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install -y webp
+
+      - name: Prune unreferenced uploads & convert new images to WebP
+        run: |
+          python3 - << 'EOF'
+          import glob, json, os, subprocess
+
+          UPLOAD_DIR = "images/uploads"
+          JSON_FILES = sorted(glob.glob("data/*.json"))
+
+          if not os.path.isdir(UPLOAD_DIR):
+              raise SystemExit(0)
+
+          # 1. Collect all referenced paths across data/*.json
+          raw_contents = {}
+          for jf in JSON_FILES:
+              with open(jf, "r", encoding="utf-8") as f:
+                  raw_contents[jf] = f.read()
+
+          all_text = "\n".join(raw_contents.values())
+
+          # 2. Delete files in images/uploads not referenced in any JSON
+          for entry in sorted(os.listdir(UPLOAD_DIR)):
+              rel_path = f"{UPLOAD_DIR}/{entry}"
+              if not os.path.isfile(rel_path):
+                  continue
+              # Match either "images/uploads/file.ext" or just the filename
+              if rel_path not in all_text and entry not in all_text:
+                  print(f"Removing unreferenced file: {rel_path}")
+                  os.remove(rel_path)
+
+          # 3. Convert remaining JPG/PNG uploads to WebP (max 1800px, quality 82)
+          replacements = {}
+          for entry in sorted(os.listdir(UPLOAD_DIR)):
+              rel_path = f"{UPLOAD_DIR}/{entry}"
+              if not os.path.isfile(rel_path):
+                  continue
+              root, ext = os.path.splitext(entry)
+              if ext.lower() not in (".jpg", ".jpeg", ".png"):
+                  continue
+
+              webp_rel = f"{UPLOAD_DIR}/{root}.webp"
+              subprocess.run(
+                  ["cwebp", "-q", "82", "-resize", "1800", "0", rel_path, "-o", webp_rel],
+                  check=True,
+              )
+              os.remove(rel_path)
+              replacements[rel_path] = webp_rel
+              print(f"Converted {rel_path} -> {webp_rel}")
+
+          # 4. Update JSON references (keeping relative paths without leading /)
+          if replacements:
+              for jf, content in raw_contents.items():
+                  updated = content
+                  for old_p, new_p in replacements.items():
+                      updated = updated.replace("/" + old_p, new_p).replace(old_p, new_p)
+                  if updated != content:
+                      with open(jf, "w", encoding="utf-8") as f:
+                          f.write(updated)
+                      print(f"Updated references in {jf}")
+          EOF
+
+      - name: Commit and push media changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/ images/uploads/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(media): prune unused uploads and optimize to WebP"
+            git push
+          else
+            echo "No media changes to commit."
+          fi
