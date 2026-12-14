@@ -22,7 +22,8 @@ content:
     fields:
       - name: works
         label: Œuvres
-        type: list
+        type: object
+        list: true
         fields:
           - name: title
             label: Nom
@@ -51,11 +52,8 @@ content:
             type: text
           - name: images
             label: Photos (la première sert de vignette)
-            type: list
-            field:
-              name: image
-              label: Photo
-              type: image
+            type: image
+            list: true
 
   - name: sculptures
     label: Sculptures
@@ -67,11 +65,8 @@ content:
         type: text
       - name: images
         label: Photos
-        type: list
-        field:
-          name: image
-          label: Photo
-          type: image
+        type: image
+        list: true
 
   - name: sections
     label: Sections libres (nouvelles rubriques)
@@ -80,7 +75,8 @@ content:
     fields:
       - name: sections
         label: Sections (affichées entre les Sculptures et les Expositions, dans cet ordre)
-        type: list
+        type: object
+        list: true
         fields:
           - name: title
             label: Nom de la section
@@ -91,11 +87,8 @@ content:
             type: text
           - name: images
             label: Photos
-            type: list
-            field:
-              name: image
-              label: Photo
-              type: image
+            type: image
+            list: true
           - name: link
             label: Lien (adresse complète, par exemple https://exemple.fr)
             type: string
@@ -110,7 +103,8 @@ content:
     fields:
       - name: expositions
         label: Expositions
-        type: list
+        type: object
+        list: true
         fields:
           - name: title
             label: Titre
