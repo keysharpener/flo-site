@@ -1,1 +1,16 @@
-{}
+{
+  "sections": [
+    {
+      "title": "Ouais trop bien ",
+      "text": "Qu'est ce que je pourrais dire ?? Salut la commu !\n\nLâchez des com's",
+      "images": [
+        "images/uploads/PXL_20261213_164050883.MP.jpg",
+        "images/uploads/PXL_20260916_130614029.MP.jpg",
+        "images/uploads/PXL_20261007_060849622.MP.jpg",
+        "images/uploads/PXL_20260913_090224495.MP.jpg"
+      ],
+      "link": "https://google.fr",
+      "link_label": "Googly"
+    }
+  ]
+}
