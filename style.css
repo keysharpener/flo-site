@@ -74,9 +74,19 @@ nav a:hover {
   color: var(--gold);
 }
 
-/* Offset anchor sections so jumping to #id never lands hidden under the header */
+/* Keep anchored section titles close to the sticky header. */
 section[id] {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 6px;
+}
+
+#biographie {
+  scroll-margin-top: 78px;
+}
+
+@media (max-width: 760px) {
+  #biographie {
+    scroll-margin-top: 84px;
+  }
 }
 
 .hero {
@@ -573,7 +583,11 @@ nav a {
   }
 
   section[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 48px;
+  }
+
+  #biographie {
+    scroll-margin-top: 135px;
   }
 
   nav {
