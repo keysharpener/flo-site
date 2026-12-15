@@ -116,21 +116,38 @@ async function load() {
 
   // Work detail dialog
   const dlg = $('#dlg');
+  let imageVersion = 0;
   $('#grid').addEventListener('click', e => {
     const b = e.target.closest('.work'); if (!b) return;
     const x = works[b.dataset.i], imgs = x.images || [];
+    const main = $('#dlg-main');
     let cur = 0;
     const show = n => {
       cur = n;
-      $('#dlg-main').hidden = !imgs.length;
-      if (imgs.length) { $('#dlg-main').src = imgs[n]; $('#dlg-main').alt = x.title; }
+      const version = ++imageVersion;
+      main.hidden = true;
+      if (imgs.length) {
+        const src = imgs[n];
+        main.src = src;
+        main.alt = x.title;
+        main.decode().then(() => {
+          if (version === imageVersion) main.hidden = false;
+        }).catch(error => {
+          if (version !== imageVersion) return;
+          main.hidden = false;
+          console.error(`Unable to decode artwork image: ${src}`, error);
+        });
+      } else {
+        main.removeAttribute('src');
+        main.alt = '';
+      }
       [...$('#dlg-thumbs').children].forEach((t, j) => j === n ? t.setAttribute('aria-current', '') : t.removeAttribute('aria-current'));
     };
     $('#dlg-thumbs').innerHTML = imgs.length > 1 ? imgs.map((u, j) => `<img src="${esc(u)}" alt="Vue ${j + 1}" data-n="${j}">`).join('') : '';
     $('#dlg-thumbs').onclick = ev => ev.target.dataset.n && show(+ev.target.dataset.n);
     const lines = [x.medium, [x.dimensions, x.frame && 'encadrement ' + x.frame].filter(Boolean).join(', ')].filter(Boolean).map(esc).join('<br>');
     $('#dlg-info').innerHTML = `<h3>${esc(x.title)}</h3>${lines ? `<p>${lines}</p>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}${x.price ? `<p class="price">Prix : ${esc(x.price)}</p>` : ''}${x.poem ? `<p class="poem">${esc(x.poem)}</p>` : ''}`;
-    $('#dlg-main').onclick = () => imgs.length && openLightbox(imgs, cur, x.title);
+    main.onclick = () => imgs.length && openLightbox(imgs, cur, x.title);
     show(0); dlg.showModal();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });

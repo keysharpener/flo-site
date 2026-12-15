@@ -766,6 +766,10 @@ dialog .stage .main {
   display: block;
 }
 
+dialog .stage .main[hidden] {
+  display: none;
+}
+
 .dlg-text h3 {
   padding-right: 40px;
 }
