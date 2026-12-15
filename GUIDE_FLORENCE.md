@@ -20,7 +20,7 @@ Ouvrir l'œuvre dans la collection **Œuvres**, modifier le prix ou le texte, pu
 
 ## Retirer une œuvre
 Supprimer l'entrée de l'œuvre dans la collection **Œuvres** et enregistrer les changements. Si besoin, Robin peut la remettre.
-Les photos qui ne sont utilisées par aucune autre œuvre ou rubrique sont ensuite supprimées automatiquement.
+Une photo qui n'est plus utilisée reste disponible pendant au moins 2 jours. Cela laisse le temps de corriger un oubli ; ensuite, elle peut être supprimée automatiquement lors d'une prochaine mise à jour du site. Pour la conserver, rattachez-la à un contenu dans ce délai.
 
 ## Ajouter une nouvelle rubrique (par exemple « Presse » ou « Ateliers »)
 1. Ouvrir la collection **Sections libres** et créer une nouvelle entrée.
@@ -33,6 +33,6 @@ Chacune a sa propre collection dans Pages CMS. Laisser **une ligne vide** entre 
 
 ## Bon à savoir
 - Vous pouvez envoyer des photos JPG, JPEG ou PNG sans les convertir vous-même. Après publication, elles sont automatiquement optimisées en WebP (1800 px maximum) et les chemins du site sont mis à jour. Les fichiers d'origine sont supprimés après conversion.
-- Les fichiers image qui ne sont référencés par aucune œuvre ou rubrique sont supprimés automatiquement. Pour conserver une photo sur le site, gardez-la attachée à au moins un contenu.
+- Les photos qui ne sont rattachées à aucune œuvre ou rubrique restent disponibles pendant au moins 2 jours, puis peuvent être supprimées automatiquement lors d'une prochaine mise à jour du site. Pour conserver une photo, gardez-la rattachée à au moins un contenu.
 - En cas d'erreur, rien n'est perdu : toutes les versions sont conservées. Demander à Robin.
 - Les messages du formulaire de contact sont envoyés via Web3Forms ; Robin configure l'adresse de réception.

@@ -27,6 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Install WebP tools
         run: sudo apt-get update && sudo apt-get install -y webp
@@ -34,10 +35,11 @@ jobs:
       - name: Prune unreferenced uploads & convert new images to WebP
         run: |
           python3 - << 'EOF'
-          import glob, os, subprocess
+          import glob, os, subprocess, time
 
           UPLOAD_DIR = "images/uploads"
           JSON_FILES = sorted(glob.glob("data/*.json"))
+          GRACE_PERIOD_SECONDS = 2 * 24 * 60 * 60
 
           if not os.path.isdir(UPLOAD_DIR):
               raise SystemExit(0)
@@ -50,12 +52,31 @@ jobs:
 
           all_text = "\n".join(raw_contents.values())
 
-          # 2. Delete files in images/uploads not referenced in any JSON
+          def last_commit_timestamp(*args):
+              result = subprocess.run(
+                  ["git", "log", "-1", "--format=%ct", *args],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              timestamp = result.stdout.strip()
+              return int(timestamp) if timestamp else None
+
+          # 2. Prune uploads only after they have been unused for two days
           for entry in sorted(os.listdir(UPLOAD_DIR)):
               rel_path = f"{UPLOAD_DIR}/{entry}"
               if not os.path.isfile(rel_path):
                   continue
               if rel_path not in all_text and entry not in all_text:
+                  unused_since = last_commit_timestamp(f"-S{entry}", "--", "data/*.json")
+                  if unused_since is None:
+                      unused_since = last_commit_timestamp("--", rel_path)
+                  if unused_since is None:
+                      print(f"Keeping upload with no Git history: {rel_path}")
+                      continue
+                  if time.time() - unused_since < GRACE_PERIOD_SECONDS:
+                      print(f"Keeping recently unused upload: {rel_path}")
+                      continue
                   print(f"Removing unreferenced file: {rel_path}")
                   os.remove(rel_path)
 

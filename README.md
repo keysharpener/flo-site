@@ -12,7 +12,7 @@ Ouvrir [Pages CMS](https://app.pagescms.org), se connecter avec un compte GitHub
 
 ## Images
 Les images du site sont stockées dans `images/uploads/` et référencées dans `data/*.json`. Après chaque push sur `main` qui modifie ces dossiers, le workflow GitHub Actions `cms-media-maintenance` :
-- supprime les fichiers qui ne sont référencés par aucune donnée ;
+- supprime les images sans référence après 48 heures (au prochain lancement du workflow) ;
 - convertit les images JPG/JPEG/PNG référencées en WebP (1800 px maximum, qualité 82) et met à jour les chemins dans les fichiers JSON ;
 - enregistre automatiquement les changements dans le dépôt.
 
