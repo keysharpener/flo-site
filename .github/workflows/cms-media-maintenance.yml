@@ -35,22 +35,26 @@ jobs:
       - name: Prune unreferenced uploads & convert new images to WebP
         run: |
           python3 - << 'EOF'
-          import glob, os, subprocess, time
+          import glob, os, re, subprocess, time
+          from urllib.parse import quote, unquote
 
           UPLOAD_DIR = "images/uploads"
-          JSON_FILES = sorted(glob.glob("data/*.json"))
+          JSON_FILES = sorted(glob.glob("data/**/*.json", recursive=True))
           GRACE_PERIOD_SECONDS = 2 * 24 * 60 * 60
 
           if not os.path.isdir(UPLOAD_DIR):
               raise SystemExit(0)
 
-          # 1. Collect all referenced paths across data/*.json
+          # 1. Collect all referenced paths across data/**/*.json
           raw_contents = {}
           for jf in JSON_FILES:
               with open(jf, "r", encoding="utf-8") as f:
                   raw_contents[jf] = f.read()
 
+          # Normalize case and URL-encoding when checking whether an upload is referenced
           all_text = "\n".join(raw_contents.values())
+          all_text_lower = all_text.lower()
+          all_text_decoded_lower = unquote(all_text).lower()
 
           def last_commit_timestamp(*args):
               result = subprocess.run(
@@ -67,8 +71,15 @@ jobs:
               rel_path = f"{UPLOAD_DIR}/{entry}"
               if not os.path.isfile(rel_path):
                   continue
-              if rel_path not in all_text and entry not in all_text:
-                  unused_since = last_commit_timestamp(f"-S{entry}", "--", "data/*.json")
+              rel_lower = rel_path.lower()
+              entry_lower = entry.lower()
+              if (
+                  rel_lower not in all_text_lower
+                  and entry_lower not in all_text_lower
+                  and rel_lower not in all_text_decoded_lower
+                  and entry_lower not in all_text_decoded_lower
+              ):
+                  unused_since = last_commit_timestamp(f"-S{entry}", "--", "data")
                   if unused_since is None:
                       unused_since = last_commit_timestamp("--", rel_path)
                   if unused_since is None:
@@ -99,12 +110,36 @@ jobs:
               replacements[rel_path] = webp_rel
               print(f"Converted {rel_path} -> {webp_rel}")
 
-          # 4. Update JSON references (keeping relative paths without leading /)
+          # Also repair stale .jpg/.jpeg/.png references if .webp already exists on disk
+          for entry in sorted(os.listdir(UPLOAD_DIR)):
+              root, ext = os.path.splitext(entry)
+              if ext.lower() == ".webp":
+                  webp_rel = f"{UPLOAD_DIR}/{entry}"
+                  for old_ext in (".jpg", ".jpeg", ".png"):
+                      replacements.setdefault(f"{UPLOAD_DIR}/{root}{old_ext}", webp_rel)
+
+          # 4. Update JSON references (case-insensitive folder/path, raw & URL-encoded)
           if replacements:
               for jf, content in raw_contents.items():
                   updated = content
                   for old_p, new_p in replacements.items():
-                      updated = updated.replace("/" + old_p, new_p).replace(old_p, new_p)
+                      old_escaped = re.escape(old_p)
+                      updated = re.sub(
+                          rf"/?{old_escaped}",
+                          new_p,
+                          updated,
+                          flags=re.IGNORECASE,
+                      )
+
+                      old_encoded = re.escape(quote(old_p, safe="/"))
+                      new_encoded = quote(new_p, safe="/")
+                      updated = re.sub(
+                          rf"/?{old_encoded}",
+                          new_encoded,
+                          updated,
+                          flags=re.IGNORECASE,
+                      )
+
                   if updated != content:
                       with open(jf, "w", encoding="utf-8") as f:
                           f.write(updated)
