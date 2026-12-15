@@ -23,7 +23,10 @@ content:
       - name: works
         label: Œuvres
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
         fields:
           - name: title
             label: Nom
