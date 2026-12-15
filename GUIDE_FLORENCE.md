@@ -1,37 +1,38 @@
 # Guide : modifier mon site
 
-Tout se fait sur **florencefrancillon.fr/admin**. Aucune connaissance technique n'est nécessaire.
+Toutes les modifications se font directement sur [app.pagescms.org](https://app.pagescms.org), avec un compte GitHub personnel qui a accès au dépôt du site. Il n'est pas nécessaire de modifier les fichiers à la main.
 
 ## Se connecter
-1. Aller sur florencefrancillon.fr/admin
-2. Cliquer sur « Se connecter avec GitHub » et entrer mon identifiant et mon mot de passe.
-
-Le menu **Contenu du site** contient : Biographie, Œuvres, Sculptures, Sections libres, Expositions.
+1. Aller sur [app.pagescms.org](https://app.pagescms.org).
+2. Se connecter avec son compte personnel GitHub.
+3. Ouvrir le dépôt `keysharpener/flo-site`. Les contenus à modifier sont organisés en collections : Biographie, Œuvres, Sculptures, Sections libres et Expositions.
 
 ## Ajouter une œuvre
-1. **Contenu du site** → **Œuvres** → **Ajouter Œuvres** (en bas de la liste).
+1. Ouvrir la collection **Œuvres** et créer une nouvelle entrée.
 2. Seuls le **nom** et au moins **une photo** sont obligatoires. Le reste (année, matériaux, dimensions, prix, description, poème) est facultatif.
 3. **La première photo sert de vignette** : choisir la plus belle, de face.
-4. Cliquer sur **Publier**, puis **Publier maintenant**. Le site se met à jour en 1 à 2 minutes.
+4. Enregistrer les modifications dans Pages CMS. Elles sont envoyées à GitHub et le site se met à jour en quelques minutes ; le traitement automatique des photos peut ajouter un peu de délai.
 
 Les œuvres s'affichent **par année, les plus récentes en premier**. Une œuvre sans année est placée à la fin.
 
 ## Modifier un prix ou un texte
-Ouvrir l'œuvre (flèche à gauche du titre), changer le texte, puis **Publier** → **Publier maintenant**.
+Ouvrir l'œuvre dans la collection **Œuvres**, modifier le prix ou le texte, puis enregistrer les changements dans Pages CMS.
 
 ## Retirer une œuvre
-Ouvrir l'œuvre et cliquer sur la corbeille à droite du titre. Si besoin, Robin peut la remettre.
+Supprimer l'entrée de l'œuvre dans la collection **Œuvres** et enregistrer les changements. Si besoin, Robin peut la remettre.
+Les photos qui ne sont utilisées par aucune autre œuvre ou rubrique sont ensuite supprimées automatiquement.
 
 ## Ajouter une nouvelle rubrique (par exemple « Presse » ou « Ateliers »)
-1. **Contenu du site** → **Sections libres** → **Ajouter Sections**.
+1. Ouvrir la collection **Sections libres** et créer une nouvelle entrée.
 2. Donner un nom à la section ; ajouter si on veut un texte, des photos, un lien.
-3. Publier. La rubrique apparaît sur le site et dans le menu, entre les Sculptures et les Expositions.
-4. Pour changer l'ordre des rubriques, les faire glisser dans la liste.
+3. Enregistrer les changements dans Pages CMS. La rubrique apparaît sur le site et dans le menu, entre les Sculptures et les Expositions.
+4. Pour changer l'ordre des rubriques, modifier leur ordre dans la collection si cette option est disponible.
 
 ## Sculptures, biographie, expositions
-Chacune a sa propre entrée dans **Contenu du site**. Laisser **une ligne vide** entre deux paragraphes. Une rubrique vide n'apparaît pas sur le site.
+Chacune a sa propre collection dans Pages CMS. Laisser **une ligne vide** entre deux paragraphes. Une rubrique vide n'apparaît pas sur le site.
 
 ## Bon à savoir
-- Des photos de bonne qualité suffisent : le site les réduit automatiquement quelques minutes après la publication. Les nouvelles photos peuvent donc mettre 2 à 3 minutes à apparaître.
+- Vous pouvez envoyer des photos JPG, JPEG ou PNG sans les convertir vous-même. Après publication, elles sont automatiquement optimisées en WebP (1800 px maximum) et les chemins du site sont mis à jour. Les fichiers d'origine sont supprimés après conversion.
+- Les fichiers image qui ne sont référencés par aucune œuvre ou rubrique sont supprimés automatiquement. Pour conserver une photo sur le site, gardez-la attachée à au moins un contenu.
 - En cas d'erreur, rien n'est perdu : toutes les versions sont conservées. Demander à Robin.
-- Les messages du formulaire de contact arrivent dans Netlify (Robin configure l'envoi par e-mail).
+- Les messages du formulaire de contact sont envoyés via Web3Forms ; Robin configure l'adresse de réception.
