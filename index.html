@@ -57,6 +57,12 @@
   const header = document.querySelector('header.top');
   if (!header) return;
 
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+  };
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
+
   let lastScrollY = Math.max(0, window.scrollY);
   let ticking = false;
   let anchorScrolling = false;

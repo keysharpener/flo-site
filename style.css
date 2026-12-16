@@ -76,16 +76,16 @@ nav a:hover {
 
 /* Keep anchored section titles close to the sticky header. */
 section[id] {
-  scroll-margin-top: 6px;
+  scroll-margin-top: calc(var(--header-height, 0px) + 6px);
 }
 
 #biographie {
-  scroll-margin-top: 78px;
+  scroll-margin-top: max(78px, calc(var(--header-height, 0px) + 6px));
 }
 
 @media (max-width: 760px) {
   #biographie {
-    scroll-margin-top: 84px;
+    scroll-margin-top: max(84px, calc(var(--header-height, 0px) + 6px));
   }
 }
 
@@ -583,11 +583,11 @@ nav a {
   }
 
   section[id] {
-    scroll-margin-top: 48px;
+    scroll-margin-top: max(48px, calc(var(--header-height, 0px) + 6px));
   }
 
   #biographie {
-    scroll-margin-top: 135px;
+    scroll-margin-top: max(135px, calc(var(--header-height, 0px) + 6px));
   }
 
   nav {
