@@ -1,6 +1,7 @@
 # Guide : modifier mon site
 
 Toutes les modifications se font directement sur [app.pagescms.org](https://app.pagescms.org), avec un compte GitHub personnel qui a accès au dépôt du site. Il n'est pas nécessaire de modifier les fichiers à la main.
+Chaque modification est automatiquement repérée par rubrique (Biographie, Œuvres, Expositions…). Vous n'avez rien de plus à faire.
 
 ## Se connecter
 1. Aller sur [app.pagescms.org](https://app.pagescms.org).

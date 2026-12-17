@@ -1,3 +1,10 @@
+settings:
+  commit:
+    templates:
+      create: 'CMS: add {name} ({path})'
+      update: 'CMS: update {name} ({path})'
+      delete: 'CMS: delete {name} ({path})'
+
 media:
   input: images/uploads
   output: images/uploads
