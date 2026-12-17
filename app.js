@@ -57,14 +57,20 @@ document.addEventListener('click', e => {
 });
 
 async function load() {
+  const bioPromise = optional('data/bio.json', {});
+  const readyBio = bioPromise.then(bio => {
+    const portrait = $('#portrait');
+    if (bio.portrait) portrait.src = bio.portrait;
+    else portrait.hidden = true;
+    return bio;
+  });
   const [w, bio, sc, ex, se] = await Promise.all([
-    strict('data/works.json'), optional('data/bio.json', {}), optional('data/sculptures.json', {}),
+    strict('data/works.json'), readyBio, optional('data/sculptures.json', {}),
     optional('data/expositions.json', {}), optional('data/sections.json', {})
   ]);
   const works = sortWorks((w.works || []).filter(x => x && x.title));
 
   // Biography
-  if (bio.portrait) $('#portrait').src = bio.portrait; else $('#portrait').hidden = true;
   $('#bio').innerHTML = paras(bio.bio);
 
   // Works
