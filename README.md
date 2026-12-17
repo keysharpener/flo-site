@@ -48,5 +48,4 @@ Ne pas ouvrir index.html par double-clic (le navigateur bloque la lecture des fi
 Dans ce dossier : `python3 -m http.server 8000`, puis http://localhost:8000
 
 ## Autres fichiers utiles
-- `_redirects` : ancien fichier de redirections, non pris en charge par GitHub Pages.
 - `GUIDE_FLORENCE.md` : mode d'emploi de Pages CMS.
