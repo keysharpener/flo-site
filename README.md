@@ -3,9 +3,34 @@
 Site statique (HTML/CSS/JS), contenu dans `data/*.json`. Les modifications se font directement dans [Pages CMS](https://app.pagescms.org), avec un compte GitHub ayant accès au dépôt.
 
 ## Mise en ligne
-1. Créer un dépôt GitHub, y pousser ce dossier.
-2. Netlify → Add new site → Import from Git (pas de build, dossier de publication `/`).
-3. Domaine : ajouter florencefrancillon.fr dans Netlify → Domain management.
+Le site est publié par **GitHub Pages** depuis la branche `main`, à la racine du dépôt (`/`). Les changements envoyés sur `main` déclenchent automatiquement une mise à jour du site :
+
+https://keysharpener.github.io/flo-site/
+
+Pour vérifier ou configurer la publication : dépôt GitHub → **Settings → Pages → Build and deployment**, choisir **Deploy from a branch**, puis `main` et le dossier `/ (root)`.
+
+## Domaine personnalisé : florencefrancillon.fr
+1. Dans le dépôt, ouvrir **Settings → Pages**. Saisir `florencefrancillon.fr` dans **Custom domain**, puis enregistrer. GitHub ajoute le fichier `CNAME` au dépôt.
+2. Chez le fournisseur DNS du domaine, ajouter ces enregistrements `A` pour l'hôte `@` (domaine racine) :
+
+   ```text
+   185.199.108.153
+   185.199.109.153
+   185.199.110.153
+   185.199.111.153
+   ```
+
+   Pour IPv6, ajouter aussi les enregistrements `AAAA` pour `@` :
+
+   ```text
+   2606:50c0:8000::153
+   2606:50c0:8001::153
+   2606:50c0:8002::153
+   2606:50c0:8003::153
+   ```
+
+   Supprimer les enregistrements `A` ou `AAAA` existants qui pointent ailleurs. Ne pas supprimer les enregistrements utilisés pour les e-mails.
+3. Attendre la propagation DNS (jusqu'à 24 heures), puis retourner dans **Settings → Pages**. Quand le domaine est vérifié, activer **Enforce HTTPS**.
 
 ## Modifier le contenu
 Ouvrir [Pages CMS](https://app.pagescms.org), se connecter avec un compte GitHub personnel autorisé sur `keysharpener/flo-site`, puis modifier les contenus du dépôt. Les changements enregistrés dans Pages CMS sont envoyés à GitHub et déclenchent le déploiement du site.
@@ -23,5 +48,5 @@ Ne pas ouvrir index.html par double-clic (le navigateur bloque la lecture des fi
 Dans ce dossier : `python3 -m http.server 8000`, puis http://localhost:8000
 
 ## Autres fichiers utiles
-- `_redirects` : anciennes URLs → nouvelle page (Netlify).
+- `_redirects` : ancien fichier de redirections, non pris en charge par GitHub Pages.
 - `GUIDE_FLORENCE.md` : mode d'emploi de Pages CMS.
